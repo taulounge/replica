@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REPLICATEDGIEFN</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><header><div class="brand">REPLICATEDGIEFN</div><div class="sub">Личный кабинет воркера</div></header>
+<main><section id="login" class="panel"><h2>Вход</h2><input id="wid" placeholder="Worker ID"><input id="pwd" type="password" placeholder="Пароль"><button onclick="login()">Войти</button><p id="msg"></p></section>
+<div id="dash" hidden><section class="panel hero"><div class="muted">Ваш баланс</div><div class="money" id="balance">$0.00</div><div class="muted" id="who"></div></section>
+<section class="panel"><h2>Профиль воркера</h2><div class="line"><span>Worker ID</span><b id="workerid"></b></div><div class="line"><span>Всего заработано</span><b id="earned"></b></div><div class="line"><span>Выплачено</span><b id="paid"></b></div><div class="line"><span>Рейтинг</span><b id="rank"></b></div></section>
+<section class="panel"><h2>Заявка на выплату</h2><input id="amount" type="number" min="1" step=".01" placeholder="Сумма"><button onclick="payout()">Отправить заявку</button><p id="pmsg"></p></section>
+<section class="panel"><h2>ТОП-3 воркера</h2><div id="top"></div></section><button class="secondary" onclick="logout()">Выйти</button></div>
+<section id="admin" class="panel" hidden><h2>Администрирование</h2><p class="muted">Доступ только владельцу панели.</p>
+<input id="setup" type="password" placeholder="Код первоначального входа"><button onclick="adminLogin()">Войти как администратор</button>
+<div id="adminbox" hidden><h3>Создать воркера</h3><input id="newname" placeholder="Имя воркера"><button onclick="createWorker()">Создать ID и пароль</button><pre id="newresult"></pre>
+<h3>Начислить / списать</h3><input id="adjid" placeholder="Worker ID"><input id="adjamount" type="number" step=".01" placeholder="Сумма (+/-)"><button onclick="adjust()">Применить</button>
+<h3>Список воркеров</h3><button class="secondary" onclick="loadWorkers()">Обновить список</button><div id="workers"></div>
+<h3>Заявки на выплату</h3><button class="secondary" onclick="loadPayouts()">Обновить заявки</button><div id="payouts"></div>
+<h3>Сброс пароля</h3><input id="resetid" placeholder="Worker ID"><button onclick="resetPassword()">Выдать новый пароль</button><pre id="resetresult"></pre>
+<h3>Журнал действий</h3><button class="secondary" onclick="loadAudit()">Обновить журнал</button><div id="audit"></div></div></section>
+</main><script src="/static/app.js"></script></body></html>
